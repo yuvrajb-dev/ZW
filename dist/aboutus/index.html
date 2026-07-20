@@ -2,7 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml"  href="/assets/zw_icon-D5SMb-OT.png" />
+    <!-- Icons live in public/ so their URLs stay stable across builds; anything
+         imported from src/ gets content-hashed by Vite, and Google caches
+         favicons by URL. Regenerate with `npm run icons`. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0b1119" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       // Start downloading the home hero scroll-video at HTML-parse time —
@@ -37,23 +44,27 @@
          script above, whose promise is adopted by the shared videoCache,
          which guarantees a single request. -->
     <title data-rh="true">About Us | Zerowings Aerospace</title>
-    <script type="module" crossorigin src="/assets/index-CYk08_nq.js"></script>
+    <script type="module" crossorigin src="/assets/index-16sjzO37.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-Jg_hAAMq.js">
-    <link rel="modulepreload" crossorigin href="/assets/SEO-DCZc10DL.js">
+    <link rel="modulepreload" crossorigin href="/assets/SEO-C8R09-PP.js">
     <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DpSv_eRs.js">
     <link rel="modulepreload" crossorigin href="/assets/videoCache-DdaXK_Fr.js">
     <link rel="stylesheet" crossorigin href="/assets/index-BMZXB-ny.css">
       <meta name="description" content="Learn about Zerowings Aerospace — our mission, vision, and the team building autonomous unmanned aerial systems for industrial and defence missions." data-rh="true">
     <link rel="canonical" href="https://zerowingsaero.com/aboutus" data-rh="true">
     <meta property="og:type" content="website" data-rh="true">
+    <meta property="og:title" content="About Us | Zerowings Aerospace" data-rh="true">
     <meta property="og:description" content="Learn about Zerowings Aerospace — our mission, vision, and the team building autonomous unmanned aerial systems for industrial and defence missions." data-rh="true">
     <meta property="og:url" content="https://zerowingsaero.com/aboutus" data-rh="true">
-    <meta property="og:image" content="https://zerowingsaero.com/logo.png" data-rh="true">
+    <meta property="og:image" content="https://zerowingsaero.com/og-image.png" data-rh="true">
+    <meta property="og:image:width" content="1200" data-rh="true">
+    <meta property="og:image:height" content="630" data-rh="true">
     <meta property="og:site_name" content="Zerowings Aerospace" data-rh="true">
     <meta name="twitter:card" content="summary_large_image" data-rh="true">
+    <meta name="twitter:title" content="About Us | Zerowings Aerospace" data-rh="true">
     <meta name="twitter:description" content="Learn about Zerowings Aerospace — our mission, vision, and the team building autonomous unmanned aerial systems for industrial and defence missions." data-rh="true">
-    <meta name="twitter:image" content="https://zerowingsaero.com/logo.png" data-rh="true">
-    <script type="application/ld+json" data-rh="true">{"@context":"https://schema.org","@type":"Organization","name":"Zerowings Aerospace","url":"https://zerowingsaero.com","logo":"https://zerowingsaero.com/logo.png","description":"Futuristic AI-driven aerospace innovation company and Indian drone startup specializing in smart surveillance drones.","sameAs":["https://in.linkedin.com/company/zerowingsaero"]}</script>
+    <meta name="twitter:image" content="https://zerowingsaero.com/og-image.png" data-rh="true">
+    <script type="application/ld+json" data-rh="true">{"@context":"https://schema.org","@type":"Organization","name":"Zerowings Aerospace","alternateName":["Zerowings","Zero Wings Aerospace","Zerowings Aero"],"url":"https://zerowingsaero.com","logo":"https://zerowingsaero.com/logo.png","description":"Futuristic AI-driven aerospace innovation company and Indian drone startup specializing in smart surveillance drones.","sameAs":["https://in.linkedin.com/company/zerowingsaero"]}</script>
   </head>
   <body>
     <div id="root"></div>

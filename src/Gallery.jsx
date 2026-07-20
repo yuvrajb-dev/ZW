@@ -10,6 +10,9 @@ import heroImg4 from './assets/Gallery_Hero_4.webp';
 import heroImg5 from './assets/Gallery_Hero_5.webp';
 import heroImg6 from './assets/Gallery_Hero_6.webp';
 import heroImg7 from './assets/Gallery_Hero_7.webp';
+import heroImg8 from './assets/Gallery_Hero_8.webp';
+import heroImg9 from './assets/Gallery_Hero_9.webp';
+import heroImg10 from './assets/Gallery_Hero_10.webp';
 
 
 const slides = [
@@ -20,6 +23,9 @@ const slides = [
   { id: 5, src: heroImg5, alt: 'Zerowings Drone Operations 5' },
   { id: 6, src: heroImg6, alt: 'Zerowings Drone Operations 6' },
   { id: 7, src: heroImg7, alt: 'Zerowings Drone Operations 7' },
+  { id: 8, src: heroImg8, alt: 'Zerowings Drone Operations 8' },
+  { id: 9, src: heroImg9, alt: 'Zerowings Drone Operations 9' },
+  { id: 10, src: heroImg10, alt: 'Zerowings Drone Operations 10' },
 ];
 
 const Gallery = () => {

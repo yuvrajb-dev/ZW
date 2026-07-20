@@ -10,8 +10,16 @@
 export const SITE = {
   url: 'https://zerowingsaero.com',
   name: 'Zerowings Aerospace',
+  // Square, transparent mark — what schema.org Organization.logo expects.
   logo: 'https://zerowingsaero.com/logo.png',
+  // 1200x630 card for og:image/twitter:image. The square logo gets badly
+  // cropped by summary_large_image, so social previews get their own asset.
+  ogImage: 'https://zerowingsaero.com/og-image.png',
   linkedIn: 'https://in.linkedin.com/company/zerowingsaero',
+  // Names people actually search for. Google reads WebSite.alternateName when
+  // deciding what to print above the URL in a result, so the lowercase
+  // one-word form resolves to the full brand instead of becoming the label.
+  alternateNames: ['Zerowings', 'Zero Wings Aerospace', 'Zerowings Aero'],
 };
 
 // Every crawlable static page. `title` is the page-specific segment; the SEO
@@ -87,6 +95,7 @@ export const ORG_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Zerowings Aerospace',
+  alternateName: SITE.alternateNames,
   url: SITE.url,
   logo: SITE.logo,
   description:
@@ -98,6 +107,7 @@ export const WEBSITE_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE.name,
+  alternateName: SITE.alternateNames,
   url: SITE.url,
   publisher: {
     '@type': 'Organization',

@@ -56,19 +56,24 @@ function jsonLdScript(payload) {
   return `    <script type="application/ld+json" ${RH}>${json}</script>`;
 }
 
-function headTags({ description, canonicalPath, ogType = 'website', schemas }) {
+function headTags({ title, description, canonicalPath, ogType = 'website', schemas }) {
   const canonical = `${SITE.url}${canonicalPath}`;
-  const ogImage = `${SITE.url}/logo.png`;
+  const ogImage = SITE.ogImage;
   const desc = escapeAttr(description);
+  const ogTitle = escapeAttr(title);
   const lines = [
     `    <meta name="description" content="${desc}" ${RH}>`,
     `    <link rel="canonical" href="${canonical}" ${RH}>`,
     `    <meta property="og:type" content="${ogType}" ${RH}>`,
+    `    <meta property="og:title" content="${ogTitle}" ${RH}>`,
     `    <meta property="og:description" content="${desc}" ${RH}>`,
     `    <meta property="og:url" content="${canonical}" ${RH}>`,
     `    <meta property="og:image" content="${ogImage}" ${RH}>`,
+    `    <meta property="og:image:width" content="1200" ${RH}>`,
+    `    <meta property="og:image:height" content="630" ${RH}>`,
     `    <meta property="og:site_name" content="${escapeAttr(SITE.name)}" ${RH}>`,
     `    <meta name="twitter:card" content="summary_large_image" ${RH}>`,
+    `    <meta name="twitter:title" content="${ogTitle}" ${RH}>`,
     `    <meta name="twitter:description" content="${desc}" ${RH}>`,
     `    <meta name="twitter:image" content="${ogImage}" ${RH}>`,
     ...schemas.map(jsonLdScript),
@@ -112,6 +117,7 @@ function renderRoute(shell, route) {
   );
 
   const injected = headTags({
+    title: fullTitle,
     description: route.description,
     canonicalPath: route.path,
     ogType: route.path.startsWith('/product/') ? 'product' : 'website',
