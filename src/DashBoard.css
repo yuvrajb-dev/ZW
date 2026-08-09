@@ -208,6 +208,7 @@ body {
 .system-log-footer {
   height: 220px;
   background-color: var(--widget-bg);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--widget-border);
@@ -254,6 +255,7 @@ body {
 
 .sidebar-widget {
   background-color: var(--widget-bg);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--widget-border);

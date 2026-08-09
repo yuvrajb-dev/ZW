@@ -1,4 +1,4 @@
-# SPA fallback for Netlify / Cloudflare Pages.
+# SPA fallback for Cloudflare Pages.
 # Static files (including the per-route index.html snapshots written by
 # scripts/prerender.js) are served first; this rule only catches routes that
 # have no matching file, serving the app shell with a 200 (never a 404) so

@@ -42,28 +42,28 @@ const Home = () => {
       id: 1,
       image: heroCard1,
       title: 'Defense & Surveillance',
-      description: 'High-performance drones for real-time intelligence and mission-critical operations.',
+      description: 'High performance drones for real time intelligence and mission critical operations.',
       route: '/products'
     },
     {
       id: 2,
       image: heroCard2,
-      title: 'Mapping & Surveying',
-      description: 'Precision mapping with advanced sensors and autonomous flight.',
+      title: 'Autonomous Drone Docking',
+      description: 'Precision landing and automated docking for fully autonomous operations.',
       route: '/products'
     },
     {
       id: 3,
       image: heroCard3,
-      title: 'Logistics & Delivery',
-      description: 'Efficient, reliable, and scalable drone delivery solutions.',
+      title: 'Predictive Maintenance',
+      description: 'Precision thermal and RGB imaging for detecting faults across critical infrastructure.',
       route: '/products'
     },
     {
       id: 4,
       image: heroCard4,
       title: 'Custom Solutions',
-      description: 'Built to meet your unique mission requirements.',
+      description: 'Mission specific drone systems engineered for unique operational requirements.',
       route: '/products'
     }
   ];
@@ -94,7 +94,7 @@ const Home = () => {
   // Cinematic captions synced to the hero scroll-video (additive overlays only)
   const heroCaptions = [
     { start: 0.04, end: 0.3, kicker: 'ZEROWINGS AEROSPACE', title: 'Engineering the Future', text: 'of Aerial Innovation', align: 'left' },
-    { start: 0.4, end: 0.64, title: 'Defense. Surveillance.\nMapping. Logistics.', align: 'right' },
+    { start: 0.4, end: 0.64, title: 'Defense. Surveillance.\nFacade Cleaning.', align: 'right' },
     { start: 0.74, end: 0.96, title: 'Built for Performance.', text: 'Designed for the future.', align: 'center' },
   ];
 
@@ -116,7 +116,7 @@ const Home = () => {
           <span className="hero-kicker"><span className="hero-kicker-dot"></span>ZEROWINGS AEROSPACE</span>
           <h1 className="hero-main-title">Engineering the Future<br />of Aerial Innovation</h1>
           <p className="hero-description">
-            Advanced drone systems for defense, surveillance, mapping, and logistics.<br />
+            Advanced drone systems for defense, surveillance.<br />
             Built for performance. Designed for the future.
           </p>
           <Magnetic>

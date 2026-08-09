@@ -9,6 +9,7 @@
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.45s ease,
               box-shadow 0.45s ease;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);

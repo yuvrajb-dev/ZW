@@ -16,6 +16,24 @@ import './VideoScrollytelling.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// scrolly-video's WebCodecs path decodes EVERY frame of the video into a
+// full-resolution ImageBitmap held in memory for the whole page visit:
+// 250 frames × 1920×1080×4B ≈ 2.1 GB (desktop file), 240 × 1440×2560×4B ≈
+// 3.5 GB (mobile file). Desktops absorb that; phones and tablets cannot —
+// Safari on iPad enforces a hard per-tab memory ceiling and kills the tab
+// ("a problem repeatedly occurred"), which presents as the site never
+// loading. Touch-primary devices therefore use the library's <video>
+// currentTime-scrub path instead, which decodes frames on demand.
+const ALLOW_WEBCODECS =
+  typeof window !== 'undefined' &&
+  window.matchMedia('(pointer: fine)').matches;
+
+// If frame decoding stalls (a WebCodecs quirk mid-decode leaves the
+// library's promise unsettled and onReady never fires), the opaque loading
+// overlay would cover the hero forever. After this long we show the player
+// anyway — the underlying <video> element still renders and scrubs.
+const READY_WATCHDOG_MS = 8000;
+
 const VideoScrollytelling = ({ desktopVideo, mobileVideo, captions = [] }) => {
   const [isMobile, setIsMobile] = useState(
     typeof window !== 'undefined' ? window.innerWidth <= 768 : false
@@ -80,6 +98,18 @@ const VideoScrollytelling = ({ desktopVideo, mobileVideo, captions = [] }) => {
     };
   }, [videoSrc]);
 
+  // The library only fires onReady from its WebCodecs decode flow; with
+  // useWebCodecs off it never calls it at all. So: on the no-WebCodecs path
+  // reveal as soon as the player mounts (the blob is already fully local, the
+  // <video> paints within the overlay's 0.5s fade), and on the WebCodecs path
+  // run a watchdog so a stalled decode can't leave the overlay up forever.
+  useEffect(() => {
+    if (!resolvedSrc || isLoaded) return undefined;
+    const delay = ALLOW_WEBCODECS ? READY_WATCHDOG_MS : 0;
+    const timer = setTimeout(() => setIsLoaded(true), delay);
+    return () => clearTimeout(timer);
+  }, [resolvedSrc, isLoaded]);
+
   return (
     <div ref={containerRef} className="video-scrolly-container" style={{ height: '400vh' }}>
       <div className="video-sticky-wrapper">
@@ -98,14 +128,15 @@ const VideoScrollytelling = ({ desktopVideo, mobileVideo, captions = [] }) => {
           {resolvedSrc && (
             <Suspense fallback={null}>
               {/* useWebCodecs (capital C — `useWebcodecs` is silently ignored)
-                  stays on: it's the frame-accurate canvas path, and its
-                  internal fetch reads the blob, not the network */}
+                  is the frame-accurate canvas path; its internal fetch reads
+                  the blob, not the network. Desktop-only — see ALLOW_WEBCODECS
+                  for why it must stay off on touch devices. */}
               <ScrollyVideo
                 src={resolvedSrc}
                 trackScroll={false}
                 videoPercentage={progress}
                 transitionSpeed={8}
-                useWebCodecs={true}
+                useWebCodecs={ALLOW_WEBCODECS}
                 onReady={() => setIsLoaded(true)}
               />
             </Suspense>

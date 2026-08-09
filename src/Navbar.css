@@ -6,6 +6,7 @@
   align-items: center;
   /* Frosted glass bar over the deep navy theme */
   background: rgba(11, 17, 25, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   padding: 0 60px;

@@ -5,7 +5,11 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   build: {
-    target: 'esnext',
+    // 'esnext' shipped dependency syntax untranspiled (Lenis class fields =
+    // ES2022), making the oldest-supported browser an accident of whatever
+    // the deps use. safari14 pins the floor to iPadOS/iOS 14 era WebKit so a
+    // dependency bump can't silently turn old iPads into a blank page.
+    target: ['es2020', 'safari14'],
     rollupOptions: {
       output: {
         // Vite 8 transforms with Oxc (not esbuild), so the old
