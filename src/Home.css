@@ -40,14 +40,12 @@
   z-index: 0;
 }
 
-/* Asymmetric right-aligned header with hairline rule */
 .products-header1 {
   max-width: 1100px;
   margin: 0 auto 72px;
-  text-align: right;
+  text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
   gap: 14px;
   position: relative;
   z-index: 1;
@@ -627,7 +625,7 @@
 
 /* --- UAV SYSTEMS SECTION --- */
 .uav-systems-section {
-  padding: clamp(80px, 10vw, 140px) 5%;
+  padding: clamp(50px, 6vw, 140px) 5%;
   background-color: #0b1119; /* dark navy to match the gradient bottom */
   display: flex;
   flex-direction: column;

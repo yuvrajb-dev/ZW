@@ -134,6 +134,7 @@
   color: var(--text-dim);
   font-size: 0.92rem;
   line-height: 1.6;
+  text-decoration: none;
 }
 
 .site-footer-contact-item svg {

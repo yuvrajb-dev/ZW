@@ -31,6 +31,16 @@ const SiteFooter = () => {
             <span>LinkedIn</span>
             <ArrowUpRight size={16} />
           </a>
+          <a
+            className="site-footer-social"
+            href="https://www.instagram.com/zerowingsaerospace/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Zerowings Aerospace on Instagram"
+          >
+            <span>Instagram</span>
+            <ArrowUpRight size={16} />
+          </a>
         </div>
 
         <nav className="site-footer-col" aria-label="Footer navigation">
@@ -48,7 +58,13 @@ const SiteFooter = () => {
           <h3 className="site-footer-heading">Contact</h3>
           <div className="site-footer-contact-item">
             <MapPin size={16} />
-            <span>SIEMENS Center of Excellence, NIT Trichy, Tamil Nadu</span>
+            <a className="site-footer-contact-item"
+              href="https://maps.app.goo.gl/iiYhGsifSjscMUm56"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+            3rd Main Rd, Phase 2, Amrita Nagar, Choodasandra, Bengaluru, Halanayakanahalli, Karnataka 560035
+            </a>
           </div>
           <a href="mailto:sales@zerowingsaero.com" className="site-footer-contact-item site-footer-link">
             <Mail size={16} />
