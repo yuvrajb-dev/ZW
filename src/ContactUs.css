@@ -101,6 +101,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  text-decoration: none;
 }
 
 .info-label {
@@ -115,7 +116,40 @@
   font-size: 15px;
   color: #f8fafc;
   line-height: 1.6;
+  text-decoration: none;
 }
+
+.info-text {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.95rem;
+  width: fit-content;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.info-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.info-text:hover {
+  color: #fff;
+}
+
+.info-text:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
 
 /* Right Side: Form */
 .contact-form-wrapper {

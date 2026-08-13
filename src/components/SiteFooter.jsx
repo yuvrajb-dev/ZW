@@ -56,9 +56,9 @@ const SiteFooter = () => {
 
         <div className="site-footer-col">
           <h3 className="site-footer-heading">Contact</h3>
-          <div className="site-footer-contact-item">
+          <div className="site-footer-contact-item site-footer-link">
             <MapPin size={16} />
-            <a className="site-footer-contact-item"
+            <a className="site-footer-contact-item site-footer-link"
               href="https://maps.app.goo.gl/iiYhGsifSjscMUm56"
               target="_blank"
               rel="noopener noreferrer"
@@ -79,7 +79,6 @@ const SiteFooter = () => {
 
       <div className="site-footer-bottom">
         <span>© {new Date().getFullYear()} Zerowings Aerospace. All rights reserved.</span>
-        <span className="site-footer-made">Engineered in India</span>
       </div>
     </footer>
   );

@@ -28,7 +28,7 @@ export const SITE = {
 export const STATIC_ROUTES = [
   {
     path: '/',
-    title: 'Futuristic Aerospace & Drone Innovation',
+    title: 'Home',
     description:
       'Zerowings Aerospace is a leading Indian drone startup specializing in smart surveillance drones, futuristic aerospace technology, and AI-driven drone solutions.',
     changefreq: 'weekly',

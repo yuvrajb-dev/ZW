@@ -87,11 +87,13 @@ const ContactUs = () => {
             </div>
             <div className="info-content">
               <span className="info-label">Address</span>
-              <p className="info-text">
-                SIEMENS Center of Excellence,<br />
-                NIT Trichy,<br />
-                Tamil Nadu, India – 620015
-              </p>
+              <a className="info-text"
+                href="https://maps.app.goo.gl/iiYhGsifSjscMUm56"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                3rd Main Rd, Phase 2, Amrita Nagar, Choodasandra, Bengaluru, Halanayakanahalli, Karnataka 560035
+              </a>
             </div>
           </div>
 
@@ -99,20 +101,20 @@ const ContactUs = () => {
             <div className="info-icon-wrapper">
               <Mail size={24} />
             </div>
-            <div className="info-content">
+
+            <a href="mailto:sales@zerowingsaero.com" className="info-content">
               <span className="info-label">Email</span>
-              <p className="info-text">sales@zerowingsaero.com</p>
-            </div>
+              <p className="info-text">sales@zerowingsaero.com</p>                      </a>
           </div>
 
           <div className="info-item">
             <div className="info-icon-wrapper">
               <Phone size={24} />
             </div>
-            <div className="info-content">
+            <a href="tel:+919150402987" className="info-content">
               <span className="info-label">Phone</span>
               <p className="info-text">+91 9150402987</p>
-            </div>
+            </a>
           </div>
 
           <div className="info-item">
@@ -121,7 +123,7 @@ const ContactUs = () => {
             </div>
             <div className="info-content">
               <span className="info-label">Business Hours</span>
-              <p className="info-text">
+              <p className="info-text" style={{ pointerEvents: "none" }}>
                 Monday – Friday: 9:00 AM – 6:00 PM<br />
                 Saturday: 10:00 AM – 4:00 PM<br />
                 Sunday: Closed
@@ -138,7 +140,7 @@ const ContactUs = () => {
           {status === 'success' && (
             <div className="form-alert form-alert-success">
               <CheckCircle size={18} />
-              <span>Message sent successfully via WhatsApp!</span>
+              <span>Message sent successfully</span>
             </div>
           )}
           {status === 'error' && (
